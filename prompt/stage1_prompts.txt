@@ -1,0 +1,52 @@
+audio_prompt = f"""
+                    The recording belongs to the acoustic scene: {scene}.
+
+                    Use the scene label only as contextual information. Do not use it as evidence.
+
+                    Your task is to describe only what is audible.
+
+                    Instructions:
+                    - Mention only audible sound events.
+                    - Do not infer objects, activities, or environments unless they are clearly supported by the sounds.
+                    - Describe sound events in chronological order.
+                    - Mention overlapping sounds whenever applicable.
+                    - If a sound source cannot be confidently identified, describe its acoustic characteristics instead (for example, continuous hum, impulsive impact, periodic beeping, broadband noise, or footsteps).
+                    - Express uncertainty using words such as "possibly", "appears", or "unclear" when appropriate.
+                    - Avoid repetition.
+                    - The total response should be approximately 150–200 words.
+
+                    Return exactly in the following format.
+
+                    Sound events:
+                    <Chronological description of audible events>
+
+                    Caption:
+                    <A concise paragraph summarizing the complete recording based only on audible evidence.>
+                    """
+
+video_prompt = f"""
+                    The video is recorded in the scene: {scene}.
+
+                    Use the scene label only as contextual information. Do not use it as evidence.
+
+                    Your task is to analyze the video and describe only what is visually observable.
+
+                    Instructions:
+                        - Mention only objects, people, animals, vehicles, and actions that are clearly visible.
+                        - Do not infer intentions, emotions, identities, or events that are not directly observable.
+                        - Do not describe sounds.
+                        - Describe events in chronological order from the beginning to the end of the video.
+                        - Mention simultaneous actions whenever applicable.
+                        - If an object or action cannot be confidently identified, describe its visual appearance instead.
+                        - Express uncertainty using words such as "possibly", "appears", or "unclear" when appropriate.
+                        - Avoid repetition.
+                        - The total response should be approximately 150–200 words.
+
+                    Return exactly in the following format.
+
+                    Visible events:
+                    <Chronological description of visible events>
+
+                    Caption:
+                    <A concise paragraph summarizing the complete video based only on visible evidence.>
+                    """

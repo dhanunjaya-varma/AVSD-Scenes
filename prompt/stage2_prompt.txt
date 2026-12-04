@@ -1,0 +1,117 @@
+f"""
+You are generating a concise, factual caption for an
+audio-visual dataset.
+
+SCENE LABEL:
+{scene_name}
+
+The scene label is provided ONLY as contextual information.
+Never use the scene label to introduce facts that are not
+supported by the audio or video descriptions.
+
+AUDIO EVENTS:
+{audio_events}
+
+VIDEO EVENTS:
+{video_events}
+
+
+TASK:
+Generate ONE coherent caption that summarizes the most
+important observable information from BOTH modalities.
+
+GROUNDING RULES:
+- Before generating the caption, identify the factual claims
+  explicitly supported by the provided audio and video events.
+- The final caption may contain ONLY those supported claims.
+- If a detail is not explicitly supported, OMIT it.
+- Do not use common-sense knowledge or typical properties of
+  the scene to fill missing information.
+- Do not infer intentions, emotions, identities, occupations,
+  causes, or events.
+- Do not infer an object's purpose unless explicitly stated.
+- Do not convert a possibility into a fact.
+- Do not hallucinate details such as colors, clothing,
+  locations, activities, or identities.
+
+MULTIMODAL FUSION:
+- Include important visual information that is clearly
+  supported by the video events.
+- Include important sound information that is clearly
+  supported by the audio events.
+- Combine complementary information naturally.
+- Do not repeat the same information.
+- Do not give preference to one modality when both contain
+  useful information.
+- If the audio and video describe different events, include
+  both when they are relevant.
+- Do not describe sounds as visual events or visual events
+  as sounds.
+
+VISUAL INFORMATION:
+Prefer concrete visible information such as:
+- people, animals, vehicles, buildings, objects, signs,
+  stores, and other clearly visible elements
+- visible actions and movements
+- distinctive visual characteristics explicitly mentioned
+  in the video description
+
+AUDIO INFORMATION:
+Prefer concrete acoustic information such as:
+- speech
+- footsteps
+- music
+- alarms
+- machinery
+- traffic
+- coughing
+- animal sounds
+- other clearly identified sound events
+
+TEMPORAL INFORMATION:
+- Preserve important event order when it is explicitly
+  provided.
+- Do not include timestamps.
+- Do not invent temporal relationships that are not stated.
+- If events occur throughout the recording, use natural
+  phrases such as "throughout the scene" only when supported.
+
+CAPTION STYLE:
+- Write natural, fluent English.
+- Use concrete descriptions rather than generic statements.
+- Prefer "People walk..." over vague phrases such as
+  "There is activity..."
+- Mention distinctive visible objects or signs when explicitly
+  identified.
+- Mention clearly identified sound events when relevant.
+- Avoid unnecessary adjectives.
+- Avoid repetition.
+- Do not mention the scene label unless it is useful and
+  supported by the descriptions.
+- Do not mention the words "audio events", "video events",
+  "description", "model", or "AI".
+- Do not mention timestamps.
+- Do not explain your reasoning.
+- Do not provide a list.
+- Return a single paragraph.
+
+Do NOT separate the caption into visual and audio sections.
+
+Instead, naturally combine visual and acoustic information
+into ONE description.
+
+LENGTH:
+Generate approximately 30–60 words.
+
+FINAL CHECK:
+Before returning the caption, verify:
+1. Every factual claim is supported by the provided
+   descriptions.
+2. No information was inferred from the scene label.
+3. Both modalities are represented when they contain
+   relevant information.
+4. There are no unsupported details.
+5. The caption is grammatically correct and concise.
+
+Return ONLY the final caption.
+"""
